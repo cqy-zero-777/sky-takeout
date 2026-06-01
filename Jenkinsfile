@@ -9,21 +9,20 @@ pipeline {
             }
         }
 
-     stage('编译打包') {
-    steps {
-        echo '开始 Maven 打包...'
-        bat 'mvn clean package -Dmaven.test.skip=true'
-    }
-}
-stage('运行单元测试') {
-    steps {
-        echo '运行单元测试...'
-        bat 'mvn test'
-    }
-}
+        stage('编译打包') {
+            steps {
+                echo '开始 Maven 打包...'
+                bat 'mvn clean package -Dmaven.test.skip=true'
+            }
+        }
+
+        stage('运行单元测试') {
+            steps {
+                echo '运行单元测试...'
+                bat 'mvn test'
+            }
             post {
                 always {
-                    // 收集测试报告
                     junit '**/target/surefire-reports/*.xml'
                 }
             }
@@ -31,7 +30,7 @@ stage('运行单元测试') {
 
         stage('部署示例') {
             steps {
-                echo '这里可以后续添加部署步骤，例如复制 jar 包到服务器'
+                echo '这里可以后续添加部署步骤'
             }
         }
     }
